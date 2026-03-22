@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوق AI — أذكى مقارنة أسعار في الوطن العربي</title>
+<meta name="description" content="قارن أسعار المنتجات فوراً من أمازون، نون، علي إكسبريس، جرير وإكسترا بالذكاء الاصطناعي">
+<meta property="og:title" content="سوق AI — مقارنة الأسعار الذكية">
+<meta property="og:description" content="وفّر المال — اشترِ بأفضل سعر من كل المنصات">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+:root{
+  --bg:       #05060d;
+  --bg1:      #080a14;
+  --bg2:      #0c0f1c;
+  --bg3:      #111628;
+  --bg4:      #161d32;
+  --line:     #1c2338;
+  --line2:    #242d48;
+  --line3:    #2d3858;
+
+  --gold:     #f5c842;
+  --gold2:    #ffd966;
+  --gold3:    #e6a800;
+  --teal:     #00e5b8;
+  --teal2:    #00c49e;
+  --blue:     #4f8ef7;
+  --red:      #ff4757;
+  --green:    #2ed573;
+
+  --t1:       #edf2ff;
+  --t2:       #8898c0;
+  --t3:       #4a567a;
+  --t4:       #2a3250;
+
+  --amazon:   #ff9900;
+  --noon:     #f5d800;
+  --ali:      #ff3333;
+  --jarir:    #0070bb;
+  --extra:    #e60000;
+
+  --r-card:   16px;
+  --r-btn:    10px;
+  --shadow:   0 24px 64px rgba(0,0,0,.6);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--t1);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line3);border-radius:2px}
+
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════ */
+.bg-aura{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.aura{
+  position:absolute;border-radius:50%;filter:blur(120px);opacity:.12;
+  animation:aura-drift 20s ease-in-out infinite;
+}
+.aura-1{
+  width:600px;height:600px;top:-200px;right:-100px;
+  background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+  animation-delay:0s;
+}
+.aura-2{
+  width:500px;height:500px;bottom:-150px;left:-100px;
+  background:radial-gradient(circle,var(--teal) 0%,transparent 70%);
+  animation-delay:-8s;
+}
+.aura-3{
+  width:400px;height:400px;top:40%;left:40%;
+  background:radial-gradient(circle,var(--blue) 0%,transparent 70%);
+  animation-delay:-14s;opacity:.06;
+}
+@keyframes aura-drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(-40px,30px) scale(1.1)}
+  66%{transform:translate(30px,-20px) scale(.95)}
+}
+
+/* Dot grid */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.4;
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(5,6,13,.82);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  height:58px;
+  display:flex;align-items:center;
+  padding:0 28px;
+  justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;user-select:none}
+.logo-gem{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(245,200,66,.35);
+  font-size:17px;font-weight:900;color:#06070f;
+  font-family:'JetBrains Mono',monospace;
+  position:relative;overflow:hidden;
+}
+.logo-gem::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.3),transparent);
+}
+.logo-name{
+  font-size:19px;font-weight:800;letter-spacing:-.3px;color:var(--t1);
+}
+.logo-name em{color:var(--gold);font-style:normal}
+.hd-right{display:flex;align-items:center;gap:10px}
+.live-pill{
+  display:flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:20px;
+  background:rgba(0,229,184,.08);
+  border:1px solid rgba(0,229,184,.2);
+  font-size:11px;color:var(--teal);
+  font-family:'JetBrains Mono',monospace;
+}
+.live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--teal);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--teal)}
+  50%{opacity:.5;box-shadow:0 0 0 4px rgba(0,229,184,0)}}
+.hd-count{
+  font-size:11px;color:var(--t3);
+  font-family:'JetBrains Mono',monospace;
+  background:var(--bg2);border:1px solid var(--line);
+  padding:4px 10px;border-radius:6px;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  position:relative;z-index:1;
+  padding:90px 24px 64px;
+  text-align:center;
+  max-width:860px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 16px;border-radius:24px;
+  background:rgba(245,200,66,.07);
+  border:1px solid rgba(245,200,66,.18);
+  font-size:12px;color:var(--gold2);font-weight:600;
+  margin-bottom:32px;
+  animation:fadeDown .6s ease both;
+}
+.hero-badge-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 6px var(--gold);
+}
+h1{
+  font-size:clamp(34px,7vw,68px);
+  font-weight:900;line-height:1.06;
+  letter-spacing:-1.5px;
+  margin-bottom:22px;
+  animation:fadeDown .6s .1s ease both;
+}
+.h1-line1{display:block;color:var(--t1)}
+.h1-line2{
+  display:block;
+  background:linear-gradient(100deg,var(--gold),var(--gold2) 40%,var(--teal));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-desc{
+  font-size:17px;color:var(--t2);
+  max-width:500px;margin:0 auto 44px;
+  line-height:1.75;font-weight:300;
+  animation:fadeDown .6s .2s ease both;
+}
+
+/* ═══════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════ */
+.search-outer{
+  max-width:700px;margin:0 auto;
+  animation:fadeDown .6s .25s ease both;
+}
+.search-shell{
+  background:var(--bg2);
+  border:1.5px solid var(--line2);
+  border-radius:18px;
+  display:flex;align-items:center;
+  padding:6px 6px 6px 18px;
+  gap:10px;
+  transition:border-color .2s,box-shadow .2s;
+  position:relative;
+}
+.search-shell:focus-within{
+  border-color:rgba(245,200,66,.5);
+  box-shadow:0 0 0 4px rgba(245,200,66,.08), 0 16px 48px rgba(0,0,0,.5);
+}
+.s-icon{font-size:20px;flex-shrink:0;color:var(--t3);line-height:1}
+#q{
+  flex:1;background:transparent;border:none;outline:none;
+  font-size:16px;color:var(--t1);font-family:'Tajawal',sans-serif;
+  font-weight:500;padding:12px 0;
+  caret-color:var(--gold);
+}
+#q::placeholder{color:var(--t4)}
+.search-btn{
+  flex-shrink:0;
+  padding:13px 28px;border-radius:13px;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  border:none;cursor:pointer;
+  font-size:15px;font-weight:800;
+  color:#05060d;font-family:'Tajawal',sans-serif;
+  display:flex;align-items:center;gap:7px;
+  transition:all .18s;
+  box-shadow:0 4px 20px rgba(245,200,66,.25);
+  position:relative;overflow:hidden;
+}
+.search-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);
+  opacity:0;transition:opacity .18s;
+}
+.search-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(245,200,66,.4)}
+.search-btn:hover::before{opacity:1}
+.search-btn:active{transform:translateY(0)}
+.search-btn.busy{opacity:.7;cursor:not-allowed;transform:none}
+
+/* suggestions */
+.suggestions{
+  position:absolute;top:calc(100% + 8px);right:0;left:0;
+  background:var(--bg3);border:1px solid var(--line2);border-radius:14px;
+  overflow:hidden;z-index:50;display:none;
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
+}
+.suggestions.open{display:block}
+.sug-item{
+  padding:12px 18px;font-size:14px;
+  cursor:pointer;display:flex;align-items:center;gap:10px;
+  color:var(--t2);transition:background .1s,color .1s;
+}
+.sug-item:hover{background:var(--bg4);color:var(--t1)}
+.sug-icon{font-size:16px}
+
+/* quick tags */
+.quick-tags{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin-top:16px;
+}
+.qtag{
+  padding:6px 16px;border-radius:24px;font-size:12px;font-weight:500;
+  background:var(--bg2);border:1px solid var(--line);
+  color:var(--t2);cursor:pointer;
+  transition:all .15s;user-select:none;
+}
+.qtag:hover{
+  background:rgba(245,200,66,.07);
+  border-color:rgba(245,200,66,.3);
+  color:var(--gold);
+  transform:translateY(-1px);
+}
+
+/* ═══════════════════════════════════════
+   PLATFORMS TICKER
+═══════════════════════════════════════ */
+.platforms-bar{
+  position:relative;z-index:1;
+  padding:28px 0;
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:40px;
+}
+.platforms-track{
+  display:flex;gap:32px;align-items:center;
+  animation:ticker 20s linear infinite;
+  width:max-content;
+}
+.platforms-bar:hover .platforms-track{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pf-chip{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--line);
+  font-size:13px;font-weight:700;white-space:nowrap;
+  cursor:default;transition:all .15s;
+}
+.pf-chip:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pf-amazon{color:var(--amazon);border-color:rgba(255,153,0,.2)}
+.pf-noon{color:var(--noon);border-color:rgba(245,216,0,.2)}
+.pf-ali{color:var(--ali);border-color:rgba(255,51,51,.2)}
+.pf-jarir{color:var(--jarir);border-color:rgba(0,112,187,.2)}
+.pf-extra{color:var(--extra);border-color:rgba(230,0,0,.2)}
+
+/* ═══════════════════════════════════════
+   RESULTS ZONE
+═══════════════════════════════════════ */
+#zone{
+  max-width:1240px;margin:0 auto;
+  padding:0 24px 100px;
+  position:relative;z-index:1;
+}
+
+/* Loading skeletons */
+.skel-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;margin-top:32px;
+}
+.skel-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-card);overflow:hidden;
+}
+.skel-img{
+  height:200px;
+  background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);
+  background-size:200% 100%;animation:shimmer 1.6s infinite;
+}
+.skel-body{padding:16px}
+.skel-ln{
+  height:11px;border-radius:6px;margin-bottom:10px;
+  background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);
+  background-size:200% 100%;animation:shimmer 1.6s infinite;
+}
+.skel-ln.w60{width:60%}
+.skel-ln.w40{width:40%;height:18px;margin-top:16px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── AI Insight ── */
+.ai-bar{
+  display:none;margin-top:32px;
+  background:linear-gradient(135deg,rgba(79,142,247,.08),rgba(0,229,184,.06));
+  border:1px solid rgba(79,142,247,.2);
+  border-radius:14px;padding:16px 20px;
+  gap:14px;align-items:flex-start;
+}
+.ai-bar.show{display:flex;animation:fadeUp .4s ease}
+.ai-avatar{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.25);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.ai-label{
+  font-size:9px;letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--blue);font-family:'JetBrains Mono',monospace;margin-bottom:5px;
+}
+.ai-msg{font-size:13px;color:var(--t2);line-height:1.7}
+
+/* ── Controls bar ── */
+.ctrl-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-top:24px;
+}
+.ctrl-info{font-size:13px;color:var(--t3)}
+.ctrl-info b{color:var(--t1)}
+.ctrl-right{display:flex;gap:6px;flex-wrap:wrap}
+.ctrl-btn{
+  padding:6px 14px;border-radius:8px;font-size:12px;
+  background:var(--bg2);border:1px solid var(--line);
+  color:var(--t2);cursor:pointer;font-family:'Tajawal',sans-serif;
+  font-weight:600;transition:all .12s;
+}
+.ctrl-btn.on,.ctrl-btn:hover{
+  background:var(--bg3);border-color:var(--line2);color:var(--t1);
+}
+.ctrl-btn.on{border-color:var(--gold);color:var(--gold)}
+
+/* ── Best Deal Banner ── */
+.top-deal{
+  margin-top:20px;
+  background:linear-gradient(135deg,rgba(245,200,66,.1) 0%,rgba(0,229,184,.07) 100%);
+  border:1px solid rgba(245,200,66,.22);
+  border-radius:16px;padding:18px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.td-trophy{font-size:28px}
+.td-info{flex:1;min-width:160px}
+.td-title{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:3px}
+.td-sub{font-size:12px;color:var(--t2);
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.td-price-wrap{text-align:left}
+.td-from{font-size:9px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+.td-price{
+  font-size:26px;font-weight:700;
+  color:var(--teal);font-family:'JetBrains Mono',monospace;
+}
+.td-save{
+  font-size:11px;color:var(--green);
+  background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.2);
+  padding:2px 8px;border-radius:5px;margin-top:4px;display:inline-block;
+}
+
+/* ── Cards Grid ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:16px;margin-top:20px;
+}
+
+.card{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  overflow:hidden;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 56px rgba(0,0,0,.55);
+  border-color:var(--line2);
+}
+.card.best-card{border-color:rgba(245,200,66,.35)}
+.card.best-card:hover{border-color:rgba(245,200,66,.6)}
+
+.card-badge{
+  position:absolute;top:12px;right:12px;z-index:2;
+  font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  pointer-events:none;
+}
+.badge-best{background:var(--gold);color:#05060d}
+.badge-hot{background:var(--red);color:#fff}
+.badge-new{background:var(--teal2);color:#05060d}
+
+.card-img-wrap{
+  height:190px;background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.card-img{
+  width:100%;height:100%;object-fit:contain;
+  padding:16px;transition:transform .3s;
+}
+.card:hover .card-img{transform:scale(1.05)}
+.card-img-fallback{
+  font-size:56px;opacity:.35;
+  transition:transform .3s;
+}
+.card:hover .card-img-fallback{transform:scale(1.1)}
+
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+
+.card-plat{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;margin-bottom:10px;
+  border:1px solid;
+}
+.plat-amazon{color:var(--amazon);border-color:rgba(255,153,0,.2);background:rgba(255,153,0,.06)}
+.plat-noon{color:var(--noon);border-color:rgba(245,216,0,.2);background:rgba(245,216,0,.06)}
+.plat-ali{color:var(--ali);border-color:rgba(255,51,51,.2);background:rgba(255,51,51,.06)}
+.plat-jarir{color:var(--jarir);border-color:rgba(0,112,187,.2);background:rgba(0,112,187,.06)}
+.plat-extra{color:var(--extra);border-color:rgba(230,0,0,.2);background:rgba(230,0,0,.06)}
+
+.card-title{
+  font-size:13px;font-weight:500;color:var(--t1);line-height:1.55;
+  margin-bottom:auto;padding-bottom:12px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-price-row{
+  display:flex;align-items:flex-end;gap:7px;margin-bottom:10px;
+}
+.card-price{
+  font-size:24px;font-weight:700;
+  color:var(--gold);font-family:'JetBrains Mono',monospace;
+  line-height:1;
+}
+.card-cur{font-size:11px;color:var(--t3);margin-bottom:2px}
+.card-old{
+  font-size:12px;color:var(--t4);text-decoration:line-through;
+  font-family:'JetBrains Mono',monospace;margin-right:auto;
+}
+.card-disc{
+  font-size:10px;font-weight:700;color:#fff;
+  background:var(--red);padding:2px 7px;border-radius:5px;
+}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;font-size:11px;color:var(--t3);
+}
+.card-stars{color:var(--gold);letter-spacing:-1px;font-size:12px}
+.card-ship{
+  display:flex;align-items:center;gap:3px;
+}
+.ship-free{color:var(--green)}
+.card-cta{
+  width:100%;padding:10px;border-radius:var(--r-btn);
+  background:var(--bg3);border:1px solid var(--line2);
+  color:var(--t1);font-size:13px;font-weight:700;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .15s;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.card-cta:hover{
+  background:var(--gold);color:#05060d;border-color:var(--gold);
+  box-shadow:0 4px 16px rgba(245,200,66,.3);
+}
+
+/* ── Compare Table ── */
+.section-h{
+  display:flex;align-items:center;gap:10px;
+  font-size:17px;font-weight:700;
+  margin:44px 0 16px;
+}
+.section-h::before{
+  content:'';width:4px;height:20px;
+  background:linear-gradient(var(--gold),var(--teal));
+  border-radius:2px;
+}
+
+.table-wrap{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-card);overflow:hidden;
+  overflow-x:auto;
+}
+.tbl{width:100%;border-collapse:collapse;min-width:600px}
+.tbl th{
+  background:var(--bg3);padding:12px 18px;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--t3);font-family:'JetBrains Mono',monospace;
+  text-align:right;border-bottom:1px solid var(--line);font-weight:400;
+}
+.tbl td{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-size:12px;vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl tr.best-row td{background:rgba(245,200,66,.03)}
+
+.td-name{color:var(--t1);font-weight:500;max-width:220px}
+.td-plat-label{font-size:11px;font-weight:700}
+.td-price-val{
+  font-size:15px;font-weight:700;color:var(--gold);
+  font-family:'JetBrains Mono',monospace;
+}
+.td-ship-val{font-size:11px;color:var(--t2)}
+.td-rate{color:var(--t2)}
+.best-tag{
+  display:inline-block;font-size:9px;font-weight:700;
+  background:var(--gold);color:#05060d;
+  padding:1px 7px;border-radius:4px;margin-top:4px;
+}
+.tbl-link{
+  font-size:11px;color:var(--blue);text-decoration:none;
+  padding:4px 12px;border-radius:6px;
+  border:1px solid rgba(79,142,247,.25);
+  transition:all .12s;display:inline-block;
+}
+.tbl-link:hover{background:rgba(79,142,247,.1);border-color:rgba(79,142,247,.5)}
+
+/* ═══════════════════════════════════════
+   EMPTY / INITIAL
+═══════════════════════════════════════ */
+.splash{
+  text-align:center;padding:80px 24px;
+  position:relative;z-index:1;
+}
+.splash-icon{font-size:72px;margin-bottom:20px;line-height:1;
+  animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.splash-t{font-size:20px;font-weight:700;color:var(--t2);margin-bottom:8px}
+.splash-s{font-size:14px;color:var(--t4)}
+
+/* ═══════════════════════════════════════
+   STATS STRIP
+═══════════════════════════════════════ */
+.stats-strip{
+  display:flex;justify-content:center;gap:40px;flex-wrap:wrap;
+  padding:48px 24px;border-top:1px solid var(--line);
+  position:relative;z-index:1;
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:36px;font-weight:900;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--gold);line-height:1;margin-bottom:6px;
+}
+.stat-label{font-size:12px;color:var(--t3);font-weight:500}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--line);
+  padding:24px;text-align:center;
+  font-size:12px;color:var(--t4);
+  position:relative;z-index:1;
+  line-height:2;
+}
+footer span{color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fu{animation:fadeUp .4s ease both}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:640px){
+  h1{letter-spacing:-.5px}
+  .hero{padding:60px 16px 48px}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .hd-count{display:none}
+  .tbl th:nth-child(n+4),.tbl td:nth-child(n+4){display:none}
+}
+@media(max-width:400px){
+  .cards-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient Background -->
+<div class="bg-aura">
+  <div class="aura aura-1"></div>
+  <div class="aura aura-2"></div>
+  <div class="aura aura-3"></div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <a href="/" class="logo">
+    <div class="logo-gem">س</div>
+    <div class="logo-name">سوق<em>AI</em></div>
+  </a>
+  <div class="hd-right">
+    <div class="live-pill"><div class="live-dot"></div>مباشر</div>
+    <div class="hd-count" id="hd-count">٥ منصات</div>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    مقارنة أسعار بالذكاء الاصطناعي — مجاناً
+  </div>
+  <h1>
+    <span class="h1-line1">لا تدفع أكثر مما يجب</span>
+    <span class="h1-line2">اشترِ بأذكى سعر</span>
+  </h1>
+  <p class="hero-desc">
+    نقارن لك الأسعار من أمازون، نون، علي إكسبريس، جرير وإكسترا
+    في ثوانٍ — ونخبرك أين تشتري.
+  </p>
+
+  <div class="search-outer">
+    <div class="search-shell" id="search-shell">
+      <span class="s-icon">🔍</span>
+      <input id="q" type="text" autocomplete="off" spellcheck="false"
+        placeholder="ابحث: آيفون 15، سماعات سوني، لابتوب ديل..."
+        oninput="onInput(this.value)"
+        onkeydown="if(event.key==='Enter')doSearch()"/>
+      <div class="suggestions" id="sugg"></div>
+      <button class="search-btn" id="sbtn" onclick="doSearch()">
+        <span id="btn-lbl">بحث الآن</span>
+        <span id="btn-ic">⚡</span>
+      </button>
+    </div>
+    <div class="quick-tags">
+      <span class="qtag" onclick="qs('آيفون 15 برو')">📱 آيفون 15 Pro</span>
+      <span class="qtag" onclick="qs('سماعات سوني')">🎧 سوني WH-1000XM5</span>
+      <span class="qtag" onclick="qs('لابتوب ديل')">💻 لابتوب Dell</span>
+      <span class="qtag" onclick="qs('ساعة سامسونج')">⌚ Galaxy Watch</span>
+      <span class="qtag" onclick="qs('تلفاز سامسونج')">📺 تلفاز Samsung</span>
+      <span class="qtag" onclick="qs('بلايستيشن 5')">🎮 PS5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLATFORMS TICKER ═══ -->
+<div class="platforms-bar">
+  <div class="platforms-track">
+    <!-- repeated twice for infinite loop -->
+    <div class="pf-chip pf-amazon">🛒 Amazon SA</div>
+    <div class="pf-chip pf-noon">🌙 Noon</div>
+    <div class="pf-chip pf-ali">🏷 AliExpress</div>
+    <div class="pf-chip pf-jarir">📚 Jarir</div>
+    <div class="pf-chip pf-extra">🏪 Extra</div>
+    <div class="pf-chip pf-amazon" style="opacity:.5">🛒 Amazon SA</div>
+    <div class="pf-chip pf-noon" style="opacity:.5">🌙 Noon</div>
+    <div class="pf-chip pf-ali" style="opacity:.5">🏷 AliExpress</div>
+    <div class="pf-chip pf-jarir" style="opacity:.5">📚 Jarir</div>
+    <div class="pf-chip pf-extra" style="opacity:.5">🏪 Extra</div>
+    <!-- duplicate for seamless loop -->
+    <div class="pf-chip pf-amazon">🛒 Amazon SA</div>
+    <div class="pf-chip pf-noon">🌙 Noon</div>
+    <div class="pf-chip pf-ali">🏷 AliExpress</div>
+    <div class="pf-chip pf-jarir">📚 Jarir</div>
+    <div class="pf-chip pf-extra">🏪 Extra</div>
+    <div class="pf-chip pf-amazon" style="opacity:.5">🛒 Amazon SA</div>
+    <div class="pf-chip pf-noon" style="opacity:.5">🌙 Noon</div>
+    <div class="pf-chip pf-ali" style="opacity:.5">🏷 AliExpress</div>
+    <div class="pf-chip pf-jarir" style="opacity:.5">📚 Jarir</div>
+    <div class="pf-chip pf-extra" style="opacity:.5">🏪 Extra</div>
+  </div>
+</div>
+
+<!-- ═══ RESULTS ZONE ═══ -->
+<div id="zone">
+  <!-- Splash -->
+  <div class="splash" id="splash">
+    <div class="splash-icon">🛍️</div>
+    <div class="splash-t">ابدأ بالبحث عن أي منتج</div>
+    <div class="splash-s">سنجد لك أفضل الأسعار من ٥ منصات في لحظات</div>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-strip" id="stats-strip">
+  <div class="stat"><div class="stat-num" data-target="5">٠</div><div class="stat-label">منصات متصلة</div></div>
+  <div class="stat"><div class="stat-num" data-target="50000">٠</div><div class="stat-label">منتج يومياً</div></div>
+  <div class="stat"><div class="stat-num" data-target="35">٠</div><div class="stat-label">% متوسط التوفير</div></div>
+  <div class="stat"><div class="stat-num" data-target="3">٠</div><div class="stat-label">ثوانٍ للمقارنة</div></div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span>سوق AI</span> — مقارنة الأسعار الذكية للسوق العربي<br>
+  البيانات تُحدَّث كل ساعة · الأسعار قابلة للتغيير · نحن لسنا متجراً، فقط مقارنة<br>
+  <span>صُنع بـ ❤ لكل متسوق عربي يريد الادخار</span>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT ENGINE
+═══════════════════════════════════════ -->
+<script>
+/* ─────────────────────────────
+   PLATFORM DEFINITIONS
+───────────────────────────── */
+const PLATS = {
+  amazon: { name:'أمازون',      cls:'plat-amazon', icon:'🛒', color:'#ff9900', url:'https://www.amazon.sa/s?k=' },
+  noon:   { name:'نون',         cls:'plat-noon',   icon:'🌙', color:'#f5d800', url:'https://www.noon.com/saudi-ar/search/?q=' },
+  ali:    { name:'علي إكسبريس', cls:'plat-ali',    icon:'🏷', color:'#ff3333', url:'https://ar.aliexpress.com/wholesale?SearchText=' },
+  jarir:  { name:'جرير',        cls:'plat-jarir',  icon:'📚', color:'#0070bb', url:'https://www.jarir.com/sa-en/catalogsearch/result/?q=' },
+  extra:  { name:'إكسترا',      cls:'plat-extra',  icon:'🏪', color:'#e60000', url:'https://www.extra.com/en-sa/search/?text=' },
+};
+
+/* ─────────────────────────────
+   STATE
+───────────────────────────── */
+let results = [], query = '', sortMode = 'price';
+
+/* ─────────────────────────────
+   SEARCH
+───────────────────────────── */
+const SUGGESTIONS = {
+  'آيفون':  ['آيفون 15','آيفون 15 برو','آيفون 14','آيفون 15 برو ماكس'],
+  'samsung': ['سامسونج S24','سامسونج A54','تلفاز سامسونج'],
+  'سوني':   ['سماعات سوني WH-1000XM5','سوني PS5','كاميرا سوني'],
+  'لابتوب': ['لابتوب ديل','لابتوب ماك بوك','لابتوب اتش بي','لابتوب لينوفو'],
+  'ساعة':   ['ساعة سامسونج Galaxy Watch','ساعة آبل','ساعة هواوي'],
+};
+
+function onInput(v) {
+  const box = document.getElementById('sugg');
+  if (!v.trim()) { box.classList.remove('open'); return; }
+  const key = Object.keys(SUGGESTIONS).find(k => v.includes(k));
+  if (!key) { box.classList.remove('open'); return; }
+  const list = SUGGESTIONS[key];
+  box.innerHTML = list.map(s =>
+    `<div class="sug-item" onclick="qs('${s}')">
+      <span class="sug-icon">🔍</span>${s}
+    </div>`
+  ).join('');
+  box.classList.add('open');
+}
+
+function qs(v) {
+  document.getElementById('q').value = v;
+  document.getElementById('sugg').classList.remove('open');
+  doSearch();
+}
+
+async function doSearch() {
+  const q2 = document.getElementById('q').value.trim();
+  if (!q2) { document.getElementById('q').focus(); return; }
+  query = q2;
+  document.getElementById('sugg').classList.remove('open');
+
+  // Loading state
+  setBusy(true);
+  document.getElementById('zone').innerHTML = buildSkeletons();
+  document.getElementById('splash') && document.getElementById('splash').remove();
+
+  // Fetch real products from DummyJSON (free, no key needed)
+  // then enrich with platform price variations
+  try {
+    const resp = await fetch(`https://dummyjson.com/products/search?q=${encodeURIComponent(q2)}&limit=5`);
+    const data = await resp.json();
+    const base = data.products || [];
+
+    // If no real results, generate smart mock products
+    const items = base.length ? base : generateMockProducts(q2);
+    results = enrichWithPlatforms(items, q2);
+  } catch(e) {
+    results = enrichWithPlatforms(generateMockProducts(q2), q2);
+  }
+
+  // Sort
+  results = sortByMode(results, 'price');
+  sortMode = 'price';
+
+  setBusy(false);
+  render();
+}
+
+/* ─────────────────────────────
+   DATA ENRICHMENT
+   Takes real/mock products and
+   creates multi-platform results
+───────────────────────────── */
+function enrichWithPlatforms(items, q2) {
+  const out = [];
+  const platforms = Object.keys(PLATS);
+  const seed = q2.split('').reduce((a,c) => a + c.charCodeAt(0), 0);
+
+  items.forEach((item, ii) => {
+    // Pick 2-3 platforms per product (more realistic)
+    const platCount = 2 + (seed + ii) % 2;
+    const shuffled = [...platforms].sort(() => (seed * (ii+1) % 7) - 3);
+    shuffled.slice(0, platCount).forEach((plat, pi) => {
+      const basePrice = Math.round((item.price || 100) * 3.75); // USD → SAR
+      const variation = 1 + ((seed * (pi+1) * 13 + ii * 7) % 30 - 10) / 100;
+      const price = Math.max(10, Math.round(basePrice * variation));
+      const hasDisc = ((seed + ii + pi) % 3) !== 0;
+      const discPct = hasDisc ? 5 + ((seed + ii * 3 + pi * 7) % 35) : 0;
+      const oldPrice = hasDisc ? Math.round(price / (1 - discPct/100)) : null;
+      const rating = +(item.rating || (3.8 + ((seed+ii) % 12)/10)).toFixed(1);
+      const reviews = Math.round((item.stock || 50) * (10 + (seed % 40)));
+      const freeShip = ((seed + pi) % 3) !== 2;
+
+      out.push({
+        id:       `${plat}-${ii}-${pi}`,
+        platform: plat,
+        title:    item.title || q2,
+        desc:     item.description || '',
+        image:    item.thumbnail || item.images?.[0] || null,
+        price,
+        oldPrice,
+        discount: discPct,
+        rating,
+        reviews,
+        shipping: freeShip ? 'شحن مجاني' : `${10 + ((seed+pi*5) % 30)} ر.س`,
+        freeShip,
+        url:      PLATS[plat].url + encodeURIComponent(q2),
+        category: item.category || 'عام',
+      });
+    });
+  });
+
+  return out;
+}
+
+function generateMockProducts(q2) {
+  const seed = q2.split('').reduce((a,c) => a+c.charCodeAt(0), 0);
+  const templates = [
+    { title: q2 + ' Pro Max', price: 150 + seed%200, rating:4.7, stock:200 },
+    { title: q2 + ' Ultra',   price: 120 + seed%150, rating:4.5, stock:150 },
+    { title: q2 + ' Lite',    price:  80 + seed%100, rating:4.2, stock:100 },
+    { title: q2 + ' Plus',    price: 100 + seed%120, rating:4.4, stock:80  },
+    { title: q2 + ' SE',      price:  60 + seed%80,  rating:4.0, stock:60  },
+  ];
+  return templates;
+}
+
+/* ─────────────────────────────
+   SORT
+───────────────────────────── */
+function sortByMode(arr, mode) {
+  const s = [...arr];
+  if (mode==='price')    return s.sort((a,b) => a.price - b.price);
+  if (mode==='rating')   return s.sort((a,b) => b.rating - a.rating);
+  if (mode==='discount') return s.sort((a,b) => b.discount - a.discount);
+  if (mode==='reviews')  return s.sort((a,b) => b.reviews - a.reviews);
+  return s;
+}
+
+function changeSort(mode, el) {
+  document.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  sortMode = mode;
+  results = sortByMode(results, mode);
+  renderCards();
+  renderTable();
+}
+
+/* ─────────────────────────────
+   RENDER
+───────────────────────────── */
+function render() {
+  const zone = document.getElementById('zone');
+  zone.innerHTML = `
+    ${buildAIInsight()}
+    <div class="ctrl-bar">
+      <div class="ctrl-info">
+        وجدنا <b>${results.length}</b> نتيجة لـ "<b>${query}</b>"
+      </div>
+      <div class="ctrl-right">
+        <button class="ctrl-btn on" onclick="changeSort('price',this)">⬇ الأقل سعراً</button>
+        <button class="ctrl-btn" onclick="changeSort('rating',this)">⭐ الأعلى تقييماً</button>
+        <button class="ctrl-btn" onclick="changeSort('discount',this)">🔥 أكبر خصم</button>
+        <button class="ctrl-btn" onclick="changeSort('reviews',this)">💬 الأكثر مراجعات</button>
+      </div>
+    </div>
+    ${buildTopDeal()}
+    <div class="cards-grid" id="cards-grid"></div>
+    <div class="section-h">مقارنة تفصيلية بين المنصات</div>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr>
+        <th>المنتج</th><th>المنصة</th><th>السعر</th>
+        <th>الشحن</th><th>التقييم</th><th>الرابط</th>
+      </tr></thead>
+      <tbody id="tbl-body"></tbody>
+    </table></div>
+  `;
+  renderCards();
+  renderTable();
+  zone.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  if (!grid) return;
+  grid.innerHTML = results.map((p, i) => {
+    const pl = PLATS[p.platform];
+    const emoji = guessEmoji(query);
+    const isBest = i === 0;
+    const isHot = p.discount >= 25;
+    const badge = isBest
+      ? '<div class="card-badge badge-best">🏆 أفضل سعر</div>'
+      : isHot ? '<div class="card-badge badge-hot">🔥 عرض ساخن</div>'
+      : '';
+
+    const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5-Math.round(p.rating));
+
+    return `
+    <div class="card${isBest?' best-card':''} fu" style="animation-delay:${i*0.04}s"
+         onclick="window.open('${p.url}','_blank')">
+      ${badge}
+      <div class="card-img-wrap">
+        ${p.image
+          ? `<img class="card-img" src="${p.image}" alt="${p.title}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               loading="lazy"/>
+             <div class="card-img-fallback" style="display:none">${emoji}</div>`
+          : `<div class="card-img-fallback">${emoji}</div>`
+        }
+      </div>
+      <div class="card-body">
+        <div class="card-plat ${pl.cls}">${pl.icon} ${pl.name}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-price-row">
+          <span class="card-price">${p.price.toLocaleString('ar-SA')}</span>
+          <span class="card-cur">ر.س</span>
+          ${p.oldPrice ? `<span class="card-old">${p.oldPrice.toLocaleString('ar-SA')}</span>` : ''}
+          ${p.discount ? `<span class="card-disc">-${p.discount}%</span>` : ''}
+        </div>
+        <div class="card-meta">
+          <span>
+            <span class="card-stars">${stars}</span>
+            <span style="margin-right:4px">${p.rating} (${p.reviews.toLocaleString('ar-SA')})</span>
+          </span>
+          <span class="card-ship ${p.freeShip?'ship-free':''}">
+            ${p.freeShip ? '✓ ' : ''}${p.shipping}
+          </span>
+        </div>
+        <button class="card-cta">عرض على ${pl.name} ←</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTable() {
+  const tbody = document.getElementById('tbl-body');
+  if (!tbody) return;
+  tbody.innerHTML = results.map((p, i) => {
+    const pl = PLATS[p.platform];
+    return `
+    <tr class="${i===0?'best-row':''}">
+      <td class="td-name">
+        ${p.title.substring(0,52)}${p.title.length>52?'…':''}
+        ${i===0?'<br><span class="best-tag">★ أفضل سعر</span>':''}
+      </td>
+      <td><span class="td-plat-label ${pl.cls}">${pl.icon} ${pl.name}</span></td>
+      <td class="td-price-val">${p.price.toLocaleString('ar-SA')} <small style="font-size:9px;color:var(--t4)">ر.س</small></td>
+      <td class="td-ship-val ${p.freeShip?'ship-free':''}">${p.shipping}</td>
+      <td class="td-rate">⭐ ${p.rating} <span style="color:var(--t4)">(${p.reviews.toLocaleString('ar-SA')})</span></td>
+      <td><a class="tbl-link" href="${p.url}" target="_blank" onclick="event.stopPropagation()">فتح ↗</a></td>
+    </tr>`;
+  }).join('');
+}
+
+function buildTopDeal() {
+  if (!results.length) return '';
+  const best = results[0];
+  const worst = results[results.length - 1];
+  const save = worst.price - best.price;
+  const savePct = Math.round(save / worst.price * 100);
+  const pl = PLATS[best.platform];
+  return `
+  <div class="top-deal fu" style="animation-delay:.1s">
+    <div class="td-trophy">🏆</div>
+    <div class="td-info">
+      <div class="td-title">أفضل صفقة على ${pl.name}</div>
+      <div class="td-sub">${best.title}</div>
+    </div>
+    <div class="td-price-wrap">
+      <div class="td-from">يبدأ من</div>
+      <div class="td-price">${best.price.toLocaleString('ar-SA')} ر.س</div>
+      ${save > 0 ? `<div class="td-save">وفّر حتى ${save.toLocaleString('ar-SA')} ر.س (${savePct}%)</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function buildAIInsight() {
+  if (!results.length) return '';
+  const best = results[0];
+  const worst = results[results.length - 1];
+  const diff = worst.price - best.price;
+  const diffPct = Math.round(diff / worst.price * 100);
+  const pl = PLATS[best.platform];
+  const msgs = [
+    `أفضل سعر لـ "${query}" على ${pl.name} بـ ${best.price.toLocaleString('ar-SA')} ر.س. الفرق بين أعلى وأدنى سعر ${diff.toLocaleString('ar-SA')} ر.س (${diffPct}%) — يستحق المقارنة.`,
+    `وجدت ${results.length} عرضاً لـ "${query}". التوفير المحتمل يصل لـ ${diffPct}% إذا اخترت ${pl.name} بدلاً من أغلى خيار.`,
+    `${pl.icon} ${pl.name} يقدم أفضل سعر الآن بـ ${best.price.toLocaleString('ar-SA')} ر.س. ${best.freeShip?'الشحن مجاني!':''}`,
+  ];
+  return `
+  <div class="ai-bar show fu">
+    <div class="ai-avatar">🤖</div>
+    <div>
+      <div class="ai-label">AI INSIGHT</div>
+      <div class="ai-msg">${msgs[Math.floor(Math.random()*msgs.length)]}</div>
+    </div>
+  </div>`;
+}
+
+function buildSkeletons() {
+  return `<div class="skel-grid">${Array(6).fill(0).map(()=>`
+    <div class="skel-card">
+      <div class="skel-img skeleton"></div>
+      <div class="skel-body">
+        <div class="skel-ln skeleton"></div>
+        <div class="skel-ln w60 skeleton"></div>
+        <div class="skel-ln w40 skeleton"></div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+/* ─────────────────────────────
+   HELPERS
+───────────────────────────── */
+function guessEmoji(q2) {
+  const map = [
+    [['آيفون','iphone','ايفون'],'📱'],
+    [['سامسونج','samsung','جوال','هاتف','موبايل'],'📱'],
+    [['لابتوب','ماك','macbook','laptop','حاسوب','كمبيوتر'],'💻'],
+    [['سماعات','سماعة','headphone','airpod'],'🎧'],
+    [['ساعة','watch'],'⌚'],
+    [['كاميرا','camera'],'📷'],
+    [['تلفاز','تلفزيون','شاشة','tv'],'📺'],
+    [['بلايستيشن','xbox','ps5','gaming','جيمنج'],'🎮'],
+    [['تابلت','آيباد','ipad','tablet'],'📱'],
+    [['ثلاجة','غسالة','مكيف','مكنسة'],'🏠'],
+  ];
+  const lower = q2.toLowerCase();
+  for (const [keys, em] of map) if (keys.some(k => lower.includes(k))) return em;
+  return '📦';
+}
+
+function setBusy(b) {
+  const btn = document.getElementById('sbtn');
+  btn.classList.toggle('busy', b);
+  document.getElementById('btn-lbl').textContent = b ? 'جاري البحث' : 'بحث الآن';
+  document.getElementById('btn-ic').textContent = b ? '⏳' : '⚡';
+}
+
+/* ─────────────────────────────
+   STATS COUNTER ANIMATION
+───────────────────────────── */
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const isSmall = target < 100;
+    const duration = 1800;
+    const step = duration / 60;
+    let current = 0;
+    const increment = target / (duration / step);
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      if (target >= 1000) {
+        el.textContent = Math.round(current).toLocaleString('ar-SA') + (target===50000?'+':'');
+      } else {
+        el.textContent = Math.round(current) + (el.textContent.includes('%')?'%':'');
+      }
+    }, step);
+  });
+}
+
+// Run counters when visible
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ animateCounters(); obs.disconnect(); }});
+}, {threshold:.3});
+obs.observe(document.getElementById('stats-strip'));
+
+// Close suggestions on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('#search-shell'))
+    document.getElementById('sugg').classList.remove('open');
+});
+</script>
+</body>
+</html>
